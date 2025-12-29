@@ -1,0 +1,337 @@
+:root {
+    --bg-color: #000000;
+    --accent-color: #ff9100;
+    /* DeepOrangeAccent */
+    --accent-glow: rgba(255, 145, 0, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.4);
+    --font-main: 'Outfit', 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
+    --viewport-glow: #0044ff;
+    /* Blue glow around edges */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Viewport glow effect */
+    box-shadow: inset 0 0 100px rgba(0, 68, 255, 0.15);
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid rgba(0, 68, 255, 0.1);
+    pointer-events: none;
+    z-index: 100;
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center;
+}
+
+#canvas-container::before,
+#canvas-container::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+/* X Axis */
+#canvas-container::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: translateY(-50%);
+}
+
+/* Y Axis */
+#canvas-container::after {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+canvas {
+    display: block;
+    cursor: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5;
+}
+
+/* Header */
+.header-diagnostics {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.header-diagnostics h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    margin: 0;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.header-diagnostics .version {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-weight: 400;
+}
+
+/* HUD Panel */
+.hud-panel {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    left: auto;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}
+
+.hud-panel label {
+    display: block;
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: var(--accent-glow);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.hud-values {
+    display: flex;
+    gap: 1.5rem;
+    font-family: var(--font-mono);
+}
+
+.hud-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.hud-item span:first-child {
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+}
+
+.hud-item span:last-child {
+    font-size: 1.25rem;
+    font-weight: 700;
+    min-width: 4ch;
+}
+
+
+
+/* Bottom Control Panel */
+.bottom-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.75rem 1.5rem;
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 100;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.control-btn i {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.control-btn .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.control-btn .shortcut {
+    font-size: 0.6rem;
+    font-family: var(--font-mono);
+    opacity: 0.3;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.control-btn:hover .label,
+.control-btn:hover i {
+    color: var(--accent-color);
+}
+
+.v-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--glass-border);
+    margin: 0 0.5rem;
+}
+
+/* Custom Cursor - Static Original Corner Design */
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#custom-cursor::before {
+    display: none;
+}
+
+#custom-cursor .cursor-mark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 8px var(--accent-glow);
+    display: block;
+}
+
+/* Position and form L-shapes (Brackets) matching cursor.png */
+#custom-cursor .cursor-mark.v.t {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+}
+
+#custom-cursor .cursor-mark.v.b {
+    top: 0;
+    right: 0;
+    border-left: none;
+    border-bottom: none;
+}
+
+#custom-cursor .cursor-mark.h.l {
+    bottom: 0;
+    left: 0;
+    border-right: none;
+    border-top: none;
+}
+
+#custom-cursor .cursor-mark.h.r {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+}
+
+/* PULSE MODE - 180 degree rotated corners */
+#custom-cursor.pulse-mode .cursor-mark {
+    transform: rotate(180deg);
+}
+
+@keyframes cursorPulseEffect {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes cursorRadar {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+@keyframes cursorRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

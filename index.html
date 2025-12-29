@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRACK BALL CHECK | v0.0.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="canvas-container">
+        <canvas id="trailCanvas"></canvas>
+    </div>
+
+    <div id="custom-cursor">
+        <span class="cursor-mark v t"></span>
+        <span class="cursor-mark v b"></span>
+        <span class="cursor-mark h l"></span>
+        <span class="cursor-mark h r"></span>
+    </div>
+
+    <!-- Header Title -->
+    <header class="header-diagnostics">
+        <h1>TRACK BALL CHECK</h1>
+        <div class="version">v0.0.0 PROFESSIONAL DIAGNOSTICS</div>
+    </header>
+
+    <!-- HUD Diagnostics Panel -->
+    <div class="hud-panel">
+        <label>DIAGNOSTICS_DATA</label>
+        <div class="hud-values">
+            <div class="hud-item">
+                <span>CNT_X</span>
+                <span id="coordX">0</span>
+            </div>
+            <div class="hud-item">
+                <span>CNT_Y</span>
+                <span id="coordY">0</span>
+            </div>
+        </div>
+        <div class="hud-instruction"
+            style="font-size: 0.5rem; color: var(--text-secondary); margin-top: 0.5rem; border-top: 1px solid var(--glass-border); padding-top: 0.4rem; letter-spacing: 0.5px;">
+            CLICK CANVAS TO LOCK CURSOR [ESC TO UNLOCK]
+        </div>
+    </div>
+
+
+    <!-- Bottom Controls -->
+    <nav class="bottom-controls">
+        <button id="traceBtn" class="control-btn active">
+            <i class="fas fa-chart-line"></i>
+            <span class="label">TRACE</span>
+            <span class="shortcut">[1]</span>
+        </button>
+        <div class="v-divider"></div>
+        <button id="clearBtn" class="control-btn">
+            <i class="fas fa-eraser"></i>
+            <span class="label">CLEAR</span>
+            <span class="shortcut">[2]</span>
+        </button>
+        <div class="v-divider"></div>
+        <button id="phaseBtn" class="control-btn">
+            <i class="fas fa-wave-square"></i>
+            <span class="label">PHASE</span>
+            <span class="shortcut">[3]</span>
+        </button>
+        <div class="v-divider"></div>
+        <button id="quitBtn" class="control-btn">
+            <i class="fas fa-power-off"></i>
+            <span class="label">QUIT</span>
+            <span class="shortcut">[9]</span>
+        </button>
+    </nav>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
